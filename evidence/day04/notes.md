@@ -100,4 +100,4 @@ Time spent: [Enter actual hours worked]
 
 ## 11. Git Commit
 
-Commit hash: [To be filled after committing the completed project]
+Commit hash: 80415fb

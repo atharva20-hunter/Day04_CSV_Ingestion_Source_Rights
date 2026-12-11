@@ -82,3 +82,11 @@ Run the CSV tests:
 - Connect the importer to the existing approved workflow.
 - Obtain and document provider permissions.
 - Add approved integrations only after reviewing their terms and access requirements.
+
+## for testing test_csv_import.py
+python -m tests.test_csv_import
+
+## for executing app.py
+python app.py
+
+

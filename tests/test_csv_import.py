@@ -1,29 +1,36 @@
+
 from connectors.csv_import import import_csv, ensure_provider_enabled
 
-# Run the importer on our sample CSV file
-accepted, rejected = import_csv("fixtures/businesses.csv")
+# Run the importer on sample CSV file
+with open("fixtures/businesses.csv", "r", encoding="utf-8-sig", newline="") as file:
+    all_rows, valid_rows, missing_rows = import_csv(file)
 
 # Display the results
 print("CSV IMPORT TEST")
 print("----------------")
-print("Accepted rows:", len(accepted))
-print("Rejected rows:", len(rejected))
+print("Total rows:", len(all_rows))
+print("Valid rows:", len(valid_rows))
+print("Incomplete rows:", len(missing_rows))
 
-print("\nRejected row details:")
-for row in rejected:
+print("\nIncomplete row details:")
+for row in missing_rows:
     print(row)
+
 
 # Test missing mandatory header
 print("\nMISSING HEADER TEST")
 print("-------------------")
 
 try:
-    import_csv("fixtures/missing_header.csv")
+    with open("fixtures/missing_header.csv", "r", encoding="utf-8-sig", newline="") as file:
+        import_csv(file)
+
     print("Test Failed: File was accepted.")
 
 except ValueError as error:
-    print("Test Passed: Entire file was rejected.")
+    print("Test Passed: File with missing headers was rejected.")
     print("Reason:", error)
+
 
 # Test disabled provider
 print("\nDISABLED PROVIDER TEST")

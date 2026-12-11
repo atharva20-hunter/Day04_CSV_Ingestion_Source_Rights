@@ -58,3 +58,25 @@ def import_csv(file):
 
     return all_rows, valid_rows, missing_rows
 
+
+def ensure_provider_enabled(provider, permissions_file="source_permissions.csv"):
+
+    with open(permissions_file, "r", encoding="utf-8-sig", newline="") as file:
+        reader = csv.DictReader(file)
+
+        for row in reader:
+            if row["provider"].strip().lower() == provider.strip().lower():
+
+                decision = row["decision"].strip().upper()
+                access = row["access"].strip().upper()
+
+                if decision == "APPROVED" and access == "APPROVED":
+                    return
+
+                raise PermissionError(
+                    f"{provider} is disabled because approval is pending."
+                )
+
+    raise PermissionError(
+        f"{provider} is not listed in the permission register."
+    )

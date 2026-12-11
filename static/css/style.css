@@ -1,0 +1,102 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 30px;
+    color: #333;
+}
+h1 {
+    color: #243b55;
+    text-align: center;
+}
+p {
+    text-align: center;
+    color: #666;
+}
+
+form {
+    background-color: white;
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+input {
+    margin: 15px 0;
+}
+
+button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+h2 {
+    color: #243b55;
+    margin-top: 35px;
+}
+
+.summary{
+    display: flex;
+    gap: 20px;
+}
+
+.card{ 
+    background-color: white;
+    flex: 1;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.card h3{
+    color: #555;
+}
+.card h2{
+    color: #2563eb;
+    margin-top: 10px;
+}
+table{
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    margin-top:20px;
+
+}
+
+th, td{
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #243b55;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+td.missing {
+    background-color: #ffe0e0;
+    color: #d00000;
+    font-weight: bold;
+}
+
+.error {
+    color: #d00000;
+    font-weight: bold;
+}

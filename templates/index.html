@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSV Data Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <h1>CSV Data Management Dashboard</h1>
+    <p>Upload your CSV file to validate and view all records.</p>
+
+    <form method="POST" action="/upload" enctype="multipart/form-data">
+        <input type="file" name="file" accept=".csv" required>
+        <button type="submit">Upload CSV</button>
+    </form>
+
+    {% if error is defined and error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if all_rows is defined %}
+
+        <h2>Dashboard Summary</h2>
+
+        <div class="summary">
+
+            <div class="card">
+                <h3>Total Records</h3>
+                <h2>{{ total_records }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Valid Records</h3>
+                <h2>{{ valid_records }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Incomplete Records</h3>
+                <h2>{{ missing_records }}</h2>
+            </div>
+
+        </div>
+
+        <h2>Uploaded CSV Records</h2>
+
+        <table>
+            <tr>
+                <th>Row No.</th>
+                <th>Name</th>
+                <th>Country</th>
+                <th>City</th>
+                <th>Industry</th>
+                <th>Source Ref</th>
+            </tr>
+
+            {% for record in all_rows %}
+
+                <tr>
+                    <td>{{ record.row_number }}</td>
+
+                    {% for field in ['name', 'country', 'city', 'industry', 'source_ref'] %}
+
+                        {% if field in record.missing_fields %}
+                            <td class="missing">MISSING</td>
+                        {% else %}
+                            <td>{{ record.data[field] }}</td>
+                        {% endif %}
+
+                    {% endfor %}
+                </tr>
+
+            {% endfor %}
+
+        </table>
+
+    {% endif %}
+
+</body>
+</html>
